@@ -156,5 +156,120 @@ def main():
         print(row)
 
 
+    print("\n========== QUERY 10 ==========")
+                                
+    query = """
+    SELECT COUNT(*)
+    FROM netflix_titles
+    WHERE type = 'Movie'
+    ;
+    """
+        
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+    print("\n========== QUERY 11 ==========")
+                                    
+    query = """
+    SELECT COUNT(*)
+    FROM netflix_titles
+    WHERE type = 'TV Show'
+    ;
+    """
+        
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 12 ==========")
+                                        
+    query = """
+    SELECT MIN(release_year)
+    FROM netflix_titles
+    ;
+    """
+        
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+    print("\n========== QUERY 13 ==========")
+                                            
+    query = """
+    SELECT MAX(release_year)
+    FROM netflix_titles
+    ;
+    """
+        
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 14 ==========")
+                                                
+    query = """
+    SELECT AVG(release_year)
+    FROM netflix_titles
+    ;
+    """
+        
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 15 ==========")
+                                                    
+    query = """
+    SELECT
+        type,
+        COUNT(*) AS total
+    FROM netflix_titles
+    GROUP BY type;
+    """
+        
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 15 ==========")
+                                                        
+    query = """
+    SELECT release_year, COUNT(*) AS total
+    FROM netflix_titles
+    GROUP BY release_year
+    ORDER BY total DESC;
+    """
+        
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+    print("\n========== QUERY 16 ==========")
+                                                            
+    query = """
+    SELECT type,release_year, COUNT(*) AS total
+    FROM netflix_titles
+    GROUP BY  release_year, type
+    ORDER BY release_year DESC;
+    """
+        
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
 if __name__ == "__main__":
     main()

@@ -242,7 +242,7 @@ def main():
         print(row)
 
 
-    print("\n========== QUERY 15 ==========")
+    print("\n========== QUERY 16 ==========")
                                                         
     query = """
     SELECT release_year, COUNT(*) AS total
@@ -256,7 +256,7 @@ def main():
     for row in result:
         print(row)
 
-    print("\n========== QUERY 16 ==========")
+    print("\n========== QUERY 17 ==========")
                                                             
     query = """
     SELECT type,release_year, COUNT(*) AS total
@@ -265,6 +265,60 @@ def main():
     ORDER BY release_year DESC;
     """
         
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+    print("\n========== QUERY 18 ==========")
+                                                            
+    query = """
+    SELECT
+        release_year,
+        COUNT(*) AS total
+    FROM netflix_titles
+    GROUP BY release_year
+    HAVING COUNT(*) > 200
+    ORDER BY total DESC;
+    """
+        
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 19 ==========")
+                                                                
+    query = """
+    SELECT
+        type,
+        COUNT(*) AS total
+    FROM netflix_titles
+    GROUP BY type
+    HAVING COUNT(*) > 2000
+    ORDER BY total DESC;
+    """
+        
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 20 ==========")
+
+    query = """
+    SELECT
+        netflix_titles.show_id,
+        netflix_titles.title,
+        netflix_titles.type,
+        netflix_sample.note
+    FROM netflix_titles
+    INNER JOIN netflix_sample
+        ON netflix_titles.show_id = netflix_sample.show_id;
+    """
+
     result = run_query(query)
 
     for row in result:

@@ -9,14 +9,13 @@ DB_PATH = PROJECT_ROOT / "data" / "processed" / "netflix.db"
 
 
 def run_query(query):
-
     conn = sqlite3.connect(DB_PATH)
 
-    result = conn.execute(query).fetchall()
-
-    conn.close()
-
-    return result
+    try:
+        result = conn.execute(query).fetchall()
+        return result
+    finally:
+        conn.close()
 
 
 def main():
@@ -317,6 +316,138 @@ def main():
     FROM netflix_titles
     INNER JOIN netflix_sample
         ON netflix_titles.show_id = netflix_sample.show_id;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 21 ==========")
+    
+    query = """
+    SELECT
+        n.show_id,
+        n.title,
+        n.type,
+        s.note
+    FROM netflix_titles AS n
+    LEFT JOIN netflix_sample AS s
+        ON n.show_id = s.show_id
+    LIMIT 10;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 22 ==========")
+    
+    query = """
+    SELECT
+        COUNT(*) AS total_titles,
+        COUNT(s.show_id) AS matched_titles
+    FROM netflix_titles AS n
+    LEFT JOIN netflix_sample AS s
+        ON n.show_id = s.show_id
+    ;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 23 ==========")
+        
+    query = """
+    SELECT
+        n.show_id,
+        n.title,
+        n.type,
+        s.note
+    FROM netflix_titles AS n
+    LEFT JOIN netflix_sample AS s
+        ON n.show_id = s.show_id
+    WHERE s.show_id IS NULL;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 24 ==========")
+            
+    query = """
+    SELECT
+        n.show_id,
+        n.title,
+        s.note
+    FROM netflix_titles AS n
+    RIGHT JOIN netflix_sample AS s
+        ON n.show_id = s.show_id;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 25 ==========")
+                
+    query = """
+    SELECT
+        n.show_id,
+        n.title,
+        s.show_id AS sample_id,
+        s.note
+    FROM netflix_titles AS n
+    FULL OUTER JOIN netflix_sample AS s
+        ON n.show_id = s.show_id;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 26 ==========")
+                    
+    query = """
+    SELECT
+        n.show_id,
+        n.title,
+        s.note
+    FROM netflix_titles AS n
+    RIGHT JOIN netflix_sample AS s
+        ON n.show_id = s.show_id;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 27 ==========")
+                        
+    query = """
+    SELECT
+        n.show_id,
+        n.title,
+        s.show_id AS sample_id,
+        s.note
+    FROM netflix_titles AS n
+    FULL OUTER JOIN netflix_sample AS s
+        ON n.show_id = s.show_id;
     """
 
     result = run_query(query)

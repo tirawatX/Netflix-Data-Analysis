@@ -31,6 +31,11 @@ def create_tables():
         LIMIT 5
     """)
 
+    cursor.execute("""
+        INSERT INTO netflix_sample (show_id, note)
+        VALUES ('TEST99999', 'No matching title')
+    """)
+
     conn.commit()
     conn.close()
 

@@ -401,7 +401,7 @@ def main():
 
 
     print("\n========== QUERY 25 ==========")
-                
+
     query = """
     SELECT
         n.show_id,
@@ -415,12 +415,14 @@ def main():
 
     result = run_query(query)
 
-    for row in result:
+    print("Total rows:", len(result))
+    print("First 5 rows:")
+
+    for row in result[:5]:
         print(row)
 
-
     print("\n========== QUERY 26 ==========")
-                    
+
     query = """
     SELECT
         n.show_id,
@@ -432,6 +434,8 @@ def main():
     """
 
     result = run_query(query)
+
+    print("Total rows:", len(result))
 
     for row in result:
         print(row)
@@ -448,6 +452,69 @@ def main():
     FROM netflix_titles AS n
     FULL OUTER JOIN netflix_sample AS s
         ON n.show_id = s.show_id;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 28 ==========")
+                            
+    query = """
+    SELECT
+        COUNT(*) AS total_rows,
+        COUNT(n.show_id) AS netflix_matched,
+        COUNT(s.show_id) AS sample_matched
+    FROM netflix_titles AS n
+    FULL OUTER JOIN netflix_sample AS s
+        ON n.show_id = s.show_id;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 29 ==========")
+
+    query = """
+    SELECT
+        title,
+        release_year
+    FROM netflix_titles
+    WHERE release_year > (
+        SELECT AVG(release_year)
+        FROM netflix_titles
+    )
+    ORDER BY release_year DESC
+    LIMIT 10;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+    print("\n========== QUERY 30 ==========")
+    
+    query = """
+    SELECT
+        title,
+        duration_int
+    FROM netflix_titles
+    WHERE type = 'Movie'
+        AND duration_unit = 'min'
+        AND duration_int > (
+            SELECT AVG(duration_int)
+            FROM netflix_titles
+            WHERE type = 'Movie'
+                AND duration_unit = 'min'
+        )
+    ORDER BY duration_int DESC
+    LIMIT 10;
     """
 
     result = run_query(query)

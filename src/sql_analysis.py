@@ -523,5 +523,28 @@ def main():
         print(row)
 
 
+    print("\n========== QUERY 31 ==========")
+        
+    query = """
+    SELECT title, country
+    FROM netflix_titles
+    WHERE country != 'Unknown'
+        AND country IN (
+            SELECT country
+            FROM netflix_titles
+            WHERE title = 'Squid Game'
+                AND country != 'Unknown'
+        )
+    LIMIT 20;
+    """
+
+    result = run_query(query)
+
+    print("Total rows:", len(result))
+
+    for row in result:
+        print(row)
+
+
 if __name__ == "__main__":
     main()

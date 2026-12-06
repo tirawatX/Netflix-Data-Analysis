@@ -546,5 +546,32 @@ def main():
         print(row)
 
 
+    print("\n========== QUERY 32 ==========")
+            
+    query = """
+    SELECT
+        n.title,
+        n.type,
+        n.country
+    FROM netflix_titles AS n
+    WHERE n.type = 'TV Show'
+        AND n.country != 'Unknown'
+        AND EXISTS (
+            SELECT 1
+            FROM netflix_titles AS s
+            WHERE s.type = 'Movie'
+                AND s.country = n.country
+        )
+    LIMIT 20;
+    """
+
+    result = run_query(query)
+
+    print("Total rows:", len(result))
+
+    for row in result:
+        print(row)
+
+
 if __name__ == "__main__":
     main()

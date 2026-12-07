@@ -573,5 +573,52 @@ def main():
         print(row)
 
 
+    print("\n========== QUERY 33 ==========")
+
+    query = """
+    SELECT
+        title,
+        duration_int,
+        CASE
+            WHEN duration_int < 60 THEN 'Short'
+            WHEN duration_int <= 120 THEN 'Medium'
+            ELSE 'Long'
+        END AS duration_category
+    FROM netflix_titles
+    WHERE type = 'Movie'
+        AND duration_unit = 'min'
+    LIMIT 20;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+
+    print("\n========== QUERY 34 ==========")
+    
+    query = """
+    SELECT
+        title,
+        duration_int,
+        CASE
+            WHEN duration_int < 60 THEN 'Short'
+            WHEN duration_int < 90 THEN 'Medium'
+            WHEN duration_int < 120 THEN 'Long'
+            ELSE 'Very Long'
+        END AS duration_category
+    FROM netflix_titles
+    WHERE type = 'Movie'
+        AND duration_unit = 'min'
+    LIMIT 20;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
 if __name__ == "__main__":
     main()

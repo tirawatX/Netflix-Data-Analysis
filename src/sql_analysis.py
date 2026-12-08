@@ -620,5 +620,31 @@ def main():
     for row in result:
         print(row)
 
+
+
+    print("\n========== QUERY 35 ==========")
+        
+    query = """
+    SELECT
+        CASE
+            WHEN duration_int < 60 THEN 'Short'
+            WHEN duration_int < 90 THEN 'Medium'
+            WHEN duration_int < 120 THEN 'Long'
+            ELSE 'Very Long'
+        END AS duration_category,
+        COUNT(*) AS total_movies,
+        AVG(duration_int) AS avg_duration
+    FROM netflix_titles
+    WHERE type = 'Movie'
+        AND duration_unit = 'min'
+    GROUP BY duration_category
+    ORDER BY total_movies DESC;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
 if __name__ == "__main__":
     main()

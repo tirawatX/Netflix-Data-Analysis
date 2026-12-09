@@ -646,5 +646,26 @@ def main():
     for row in result:
         print(row)
 
+
+
+    print("\n========== QUERY 36 ==========")
+            
+    query = """
+    SELECT
+        title,
+        release_year,
+        COUNT(*) OVER(
+            PARTITION BY release_year
+        ) AS total_by_year
+    FROM netflix_titles
+    ORDER BY release_year DESC
+    LIMIT 20;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
 if __name__ == "__main__":
     main()

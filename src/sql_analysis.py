@@ -667,5 +667,41 @@ def main():
     for row in result:
         print(row)
 
+
+    print("\n========== QUERY 37 ==========")
+                
+    query = """
+    
+    SELECT
+        release_year,
+        COUNT(*) AS total_titles,
+
+        ROW_NUMBER() OVER(
+            ORDER BY COUNT(*) DESC
+        ) AS row_num,
+
+        RANK() OVER(
+            ORDER BY COUNT(*) DESC
+        ) AS ranking,
+
+        DENSE_RANK() OVER(
+            ORDER BY COUNT(*) DESC
+        ) AS dense_ranking
+
+    FROM netflix_titles
+
+    GROUP BY release_year
+
+    ORDER BY total_titles DESC
+
+    LIMIT 20;
+
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
 if __name__ == "__main__":
     main()

@@ -703,5 +703,66 @@ def main():
     for row in result:
         print(row)
 
+
+    print("\n========== QUERY 38 ==========")
+                    
+    query = """
+    WITH movie_yearly_stats AS (
+        SELECT
+            release_year,
+            COUNT(*) AS total_titles
+        FROM netflix_titles
+        WHERE type = 'Movie'
+        GROUP BY release_year
+    )
+
+    SELECT *
+    FROM movie_yearly_stats
+    WHERE total_titles > 300
+    ORDER BY total_titles DESC;
+
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
+
+    print("\n========== QUERY 39 ==========")
+                        
+    query = """
+    WITH movie_stats AS (
+        SELECT 
+            release_year,
+            COUNT(*) AS total_movies
+        FROM netflix_titles
+        WHERE type = 'Movie'
+        GROUP BY release_year
+    ),
+    tv_stats AS (
+        SELECT 
+            release_year,
+            COUNT(*) AS total_tv_shows
+        FROM netflix_titles
+        WHERE type = 'TV Show'
+        GROUP BY release_year
+    )
+    SELECT
+        movie_stats.release_year,
+        movie_stats.total_movies,
+        tv_stats.total_tv_shows
+    FROM movie_stats
+    INNER JOIN tv_stats 
+        ON movie_stats.release_year = tv_stats.release_year
+    ORDER BY movie_stats.release_year DESC
+    LIMIT 20;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
 if __name__ == "__main__":
     main()

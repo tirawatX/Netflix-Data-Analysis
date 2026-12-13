@@ -764,5 +764,39 @@ def main():
     for row in result:
         print(row)
 
+
+
+    print("\n========== QUERY 40 ==========")
+                            
+    query = """
+    SELECT 
+        release_year,
+        COUNT(*) AS total_titles,
+        type
+    FROM netflix_titles
+    WHERE type = 'Movie'
+    GROUP BY release_year, type
+
+    UNION ALL
+
+    SELECT 
+        release_year,
+        COUNT(*) AS total_titles,
+        type
+    FROM netflix_titles
+    WHERE type = 'TV Show'
+    GROUP BY release_year, type
+
+
+
+    ORDER BY release_year DESC
+    LIMIT 20;
+    """
+
+    result = run_query(query)
+
+    for row in result:
+        print(row)
+
 if __name__ == "__main__":
     main()

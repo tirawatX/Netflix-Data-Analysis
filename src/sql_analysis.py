@@ -798,5 +798,36 @@ def main():
     for row in result:
         print(row)
 
+
+    print("\n========== QUERY 41 ==========")
+                                
+    create_view_query = """
+    CREATE VIEW IF NOT EXISTS movie_duration_stats AS
+    SELECT
+        release_year,
+        type,
+        COUNT(*) AS total_movies,
+        AVG(duration_int) AS avg_duration
+    FROM netflix_titles
+    WHERE type = 'Movie' AND duration_unit = 'min'
+    GROUP BY release_year, type;
+    """
+
+    select_query = """
+    SELECT *
+    FROM movie_duration_stats
+    ORDER BY avg_duration DESC
+    LIMIT 10;
+    """
+
+    # 1. สั่งสร้าง View ก่อน
+    run_query(create_view_query)
+
+    # 2. ค่อยดึงข้อมูลจาก View
+    result = run_query(select_query)
+
+    for row in result:
+        print(row)
+
 if __name__ == "__main__":
     main()

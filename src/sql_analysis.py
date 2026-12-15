@@ -829,5 +829,33 @@ def main():
     for row in result:
         print(row)
 
+
+    print("\n========== QUERY 42 ==========")
+                                    
+    create_index = """
+    CREATE INDEX IF NOT EXISTS idx_netflix_release_year
+    ON netflix_titles(release_year);
+    """
+    run_query(create_index)
+
+    # ขั้นที่ 2: ใช้ EXPLAIN QUERY PLAN ตรวจสอบ Query
+    explain_query = """
+    EXPLAIN QUERY PLAN
+    SELECT *
+    FROM netflix_titles
+    WHERE release_year = 2020;
+    """
+    print("--- EXPLAIN QUERY PLAN ---")
+    explain_result = run_query(explain_query)
+    for row in explain_result:
+        print(row)
+
+    # ขั้นที่ 3: ตรวจสอบ Index ของตาราง netflix_titles
+    check_index = "PRAGMA index_list('netflix_titles');"
+    print("\n--- PRAGMA INDEX LIST ---")
+    index_result = run_query(check_index)
+    for row in index_result:
+        print(row)
+
 if __name__ == "__main__":
     main()

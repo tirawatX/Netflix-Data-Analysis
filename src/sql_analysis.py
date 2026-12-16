@@ -857,5 +857,60 @@ def main():
     for row in index_result:
         print(row)
 
+
+
+    def transaction_practice():
+        conn = sqlite3.connect(DB_PATH)
+
+        try:
+            cursor = conn.cursor()
+
+            cursor.execute("DROP TABLE IF EXISTS transaction_test")
+
+            cursor.execute("""
+                CREATE TABLE transaction_test (
+                    id INTEGER PRIMARY KEY,
+                    balance INTEGER
+                )
+            """)
+
+            cursor.executemany(
+                "INSERT INTO transaction_test (id, balance) VALUES (?, ?)",
+                [(1, 5000), (2, 3000)]
+            )
+
+            conn.commit()
+
+            # เริ่ม Transaction
+            cursor.execute("BEGIN TRANSACTION")
+
+            cursor.execute("""
+                UPDATE transaction_test
+                SET balance = balance - 1000
+                WHERE id = 1
+            """)
+
+            cursor.execute("""
+                UPDATE transaction_test
+                SET balance = balance + 1000
+                WHERE id = 2
+            """)
+
+            # ทดลองยกเลิก
+            conn.rollback()
+
+            result = cursor.execute("""
+                SELECT * FROM transaction_test
+            """).fetchall()
+
+            print("After ROLLBACK:")
+            for row in result:
+                print(row)
+
+        finally:
+            conn.close()
+
+    transaction_practice()
+
 if __name__ == "__main__":
     main()

@@ -912,5 +912,61 @@ def main():
 
     transaction_practice()
 
+
+
+    def constraint_practice():
+        conn = sqlite3.connect(DB_PATH)
+
+        try:
+            cursor = conn.cursor()
+
+            cursor.execute("DROP TABLE IF EXISTS constraint_test")
+
+            cursor.execute("""
+                CREATE TABLE constraint_test (
+                    id INTEGER PRIMARY KEY,
+                    username TEXT NOT NULL UNIQUE,
+                    age INTEGER CHECK (age >= 18),
+                    status TEXT DEFAULT 'active'
+                )
+            """)
+
+            # ข้อมูลที่ถูกต้อง
+            cursor.execute("""
+                INSERT INTO constraint_test (id, username, age)
+                VALUES (1, 'tirawat', 20)
+            """)
+
+            conn.commit()
+
+            print("Valid insert: SUCCESS")
+
+            # ทดลองข้อมูลผิด: อายุ 17
+            try:
+                cursor.execute("""
+                    INSERT INTO constraint_test (id, username, age)
+                    VALUES (2, 'test_user', 17)
+                """)
+                conn.commit()
+            except sqlite3.IntegrityError as e:
+                conn.rollback()
+                print("Invalid age:", e)
+
+            # แสดงข้อมูลทั้งหมด
+            result = cursor.execute("""
+                SELECT * FROM constraint_test
+            """).fetchall()
+
+            print("Final data:")
+            for row in result:
+                print(row)
+
+        finally:
+            conn.close()
+
+
+    constraint_practice()
+
+
 if __name__ == "__main__":
     main()

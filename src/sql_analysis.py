@@ -968,5 +968,76 @@ def main():
     constraint_practice()
 
 
+
+    def foreign_key_practice():
+        conn = sqlite3.connect(DB_PATH)
+
+        try:
+            cursor = conn.cursor()
+
+            # เปิด Foreign Key
+            cursor.execute("PRAGMA foreign_keys = ON")
+
+            cursor.execute("DROP TABLE IF EXISTS orders_test")
+            cursor.execute("DROP TABLE IF EXISTS customers_test")
+
+            cursor.execute("""
+                CREATE TABLE customers_test (
+                    customer_id INTEGER PRIMARY KEY,
+                    username TEXT NOT NULL
+                )
+            """)
+
+            cursor.execute("""
+                CREATE TABLE orders_test (
+                    order_id INTEGER PRIMARY KEY,
+                    customer_id INTEGER,
+                    product TEXT,
+
+                    FOREIGN KEY (customer_id)
+                        REFERENCES customers_test(customer_id)
+                )
+            """)
+
+            # เพิ่มลูกค้า
+            cursor.execute("""
+                INSERT INTO customers_test
+                VALUES (1, 'tirawat')
+            """)
+
+            # เพิ่ม Order ที่มีลูกค้าจริง
+            cursor.execute("""
+                INSERT INTO orders_test
+                VALUES (101, 1, 'Laptop')
+            """)
+
+            conn.commit()
+            print("Valid order: SUCCESS")
+
+            # ทดลองเพิ่ม Order ที่ไม่มีลูกค้าจริง
+            try:
+                cursor.execute("""
+                    INSERT INTO orders_test
+                    VALUES (102, 999, 'Mouse')
+                """)
+                conn.commit()
+
+            except sqlite3.IntegrityError as e:
+                conn.rollback()
+                print("Invalid order:", e)
+
+            result = cursor.execute("""
+                SELECT * FROM orders_test
+            """).fetchall()
+
+            print("Final orders:")
+            for row in result:
+                print(row)
+
+        finally:
+            conn.close()
+
+    foreign_key_practice()
+
 if __name__ == "__main__":
     main()

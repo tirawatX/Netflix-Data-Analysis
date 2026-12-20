@@ -1,3 +1,4 @@
+
 import sqlite3
 import pandas as pd
 from pathlib import Path
@@ -10,24 +11,26 @@ def load_data():
     conn = sqlite3.connect(DB_PATH)
 
     query = """
-        SELECT *
+        SELECT
+            type,
+            COUNT(*) AS total
         FROM netflix_titles
-        LIMIT 10;
+        GROUP BY type
+        ORDER BY total DESC;
     """
 
     df = pd.read_sql_query(query, conn)
-
     conn.close()
 
-    print("DataFrame:")
+    print("Netflix Content Summary:")
     print(df)
 
-    print("\nShape:")
-    print(df.shape)
+    print("\nTotal Records:")
+    print(df["total"].sum())
 
-    print("\nData Types:")
-    print(df.dtypes)
+    print("\nDataFrame Shape:")
+    print(df.shape)
 
 
 if __name__ == "__main__":
-  load_data()
+    load_data()

@@ -10,26 +10,27 @@ DB_PATH = PROJECT_ROOT / "data" / "processed" / "netflix.db"
 def load_data():
     conn = sqlite3.connect(DB_PATH)
 
-    query = """
-        SELECT
-            type,
-            COUNT(*) AS total
-        FROM netflix_titles
-        GROUP BY type
-        ORDER BY total DESC;
-    """
+    df = pd.read_sql_query(
+        "SELECT * FROM netflix_titles",
+        conn
+    )
 
-    df = pd.read_sql_query(query, conn)
     conn.close()
 
-    print("Netflix Content Summary:")
-    print(df)
+    # Filter Movie released from 2020 onwards
+    filtered_df = df[
+        (df["type"] == "Movie") &
+        (df["release_year"] >= 2020)
+    ]
 
-    print("\nTotal Records:")
-    print(df["total"].sum())
+    print("Filtered Movies:")
+    print(filtered_df[["title", "release_year", "type"]].head(10))
 
-    print("\nDataFrame Shape:")
-    print(df.shape)
+    print("\nTotal Movies:")
+    print(len(filtered_df))
+
+    print("\nYear Distribution:")
+    print(filtered_df["release_year"].value_counts().sort_index())
 
 
 if __name__ == "__main__":

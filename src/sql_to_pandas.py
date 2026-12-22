@@ -7,6 +7,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = PROJECT_ROOT / "data" / "processed" / "netflix.db"
 
 
+
 def load_data():
     conn = sqlite3.connect(DB_PATH)
 
@@ -17,20 +18,29 @@ def load_data():
 
     conn.close()
 
-    # Filter Movie released from 2020 onwards
-    filtered_df = df[
-        (df["type"] == "Movie") &
-        (df["release_year"] >= 2020)
-    ]
+    # Group data by type
+    result = df.groupby("type").size()
 
-    print("Filtered Movies:")
-    print(filtered_df[["title", "release_year", "type"]].head(10))
+    print("Total Content by Type:")
+    print(result)
 
-    print("\nTotal Movies:")
-    print(len(filtered_df))
+    # Group data by release_year
+    yearly = df.groupby("release_year").size()
 
-    print("\nYear Distribution:")
-    print(filtered_df["release_year"].value_counts().sort_index())
+    print("\nTotal Content by Year:")
+    print(yearly.sort_values(ascending=False).head(10))
+
+    # Group by release_year and type
+    yearly_type = df.groupby(
+        ["release_year", "type"]
+    ).size().reset_index(name="total")
+
+    print("\nYearly Content by Type:")
+    print(yearly_type.head(20))
+
+
+if __name__ == "__main__":
+    load_data()
 
 
 if __name__ == "__main__":

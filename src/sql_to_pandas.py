@@ -8,6 +8,7 @@ DB_PATH = PROJECT_ROOT / "data" / "processed" / "netflix.db"
 
 
 
+
 def load_data():
     conn = sqlite3.connect(DB_PATH)
 
@@ -18,29 +19,23 @@ def load_data():
 
     conn.close()
 
-    # Group data by type
-    result = df.groupby("type").size()
+    result = df.groupby("type").agg(
+        total_titles=("show_id", "count"),
+        avg_release_year=("release_year", "mean"),
+        oldest_year=("release_year", "min"),
+        newest_year=("release_year", "max")
+    )
 
-    print("Total Content by Type:")
+    print("Netflix Statistics:")
     print(result)
 
-    # Group data by release_year
-    yearly = df.groupby("release_year").size()
+    print("\nMovie Statistics:")
+    print(result.loc["Movie"])
 
-    print("\nTotal Content by Year:")
-    print(yearly.sort_values(ascending=False).head(10))
-
-    # Group by release_year and type
-    yearly_type = df.groupby(
-        ["release_year", "type"]
-    ).size().reset_index(name="total")
-
-    print("\nYearly Content by Type:")
-    print(yearly_type.head(20))
+    print("\nTV Show Statistics:")
+    print(result.loc["TV Show"])
 
 
-if __name__ == "__main__":
-    load_data()
 
 
 if __name__ == "__main__":

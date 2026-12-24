@@ -19,21 +19,22 @@ def load_data():
 
     conn.close()
 
-    result = df.groupby("type").agg(
-        total_titles=("show_id", "count"),
-        avg_release_year=("release_year", "mean"),
-        oldest_year=("release_year", "min"),
-        newest_year=("release_year", "max")
+    
+    # Count titles by country
+    country_counts = (
+        df["country"]
+        .dropna()
+        .str.split(", ")
+        .explode()
+        .value_counts()
     )
 
-    print("Netflix Statistics:")
-    print(result)
+    # Sort descending and get top 10
+    top_countries = country_counts.head(10)
 
-    print("\nMovie Statistics:")
-    print(result.loc["Movie"])
+    print("\nTop 10 Countries:")
+    print(top_countries)
 
-    print("\nTV Show Statistics:")
-    print(result.loc["TV Show"])
 
 
 

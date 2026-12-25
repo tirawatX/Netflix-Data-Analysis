@@ -20,20 +20,23 @@ def load_data():
     conn.close()
 
     
-    # Count titles by country
-    country_counts = (
-        df["country"]
-        .dropna()
-        .str.split(", ")
-        .explode()
-        .value_counts()
-    )
+    
+    # Analyze missing values
+    missing = df.isnull().sum()
 
-    # Sort descending and get top 10
-    top_countries = country_counts.head(10)
+    print("\nMissing Values:")
+    print(missing[missing > 0])
 
-    print("\nTop 10 Countries:")
-    print(top_countries)
+    # Calculate missing percentage
+    missing_percent = (df.isnull().mean() * 100).round(2)
+
+    print("\nMissing Percentage:")
+    print(missing_percent[missing_percent > 0])
+
+    # Total missing cells
+    print("\nTotal Missing Cells:")
+    print(df.isnull().sum().sum())
+
 
 
 

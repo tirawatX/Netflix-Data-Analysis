@@ -21,21 +21,30 @@ def load_data():
 
     
     
-    # Analyze missing values
-    missing = df.isnull().sum()
+    
+    # Check duration_int before filling
+    print("\nBefore Filling:")
+    print("Missing:", df["duration_int"].isnull().sum())
 
-    print("\nMissing Values:")
-    print(missing[missing > 0])
+    # Calculate median
+    median_duration = df["duration_int"].median()
 
-    # Calculate missing percentage
-    missing_percent = (df.isnull().mean() * 100).round(2)
+    print("\nMedian Duration:", median_duration)
 
-    print("\nMissing Percentage:")
-    print(missing_percent[missing_percent > 0])
+    # Create a copy
+    df_filled = df.copy()
 
-    # Total missing cells
-    print("\nTotal Missing Cells:")
-    print(df.isnull().sum().sum())
+    # Fill missing values
+    df_filled["duration_int"] = (
+        df_filled["duration_int"].fillna(median_duration)
+    )
+
+    print("\nAfter Filling:")
+    print("Missing:", df_filled["duration_int"].isnull().sum())
+
+    print("\nOriginal Data:")
+    print("Missing:", df["duration_int"].isnull().sum())
+
 
 
 

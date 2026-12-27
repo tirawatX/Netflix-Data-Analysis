@@ -22,28 +22,30 @@ def load_data():
     
     
     
-    # Check duration_int before filling
-    print("\nBefore Filling:")
-    print("Missing:", df["duration_int"].isnull().sum())
-
-    # Calculate median
-    median_duration = df["duration_int"].median()
-
-    print("\nMedian Duration:", median_duration)
-
+        
     # Create a copy
     df_filled = df.copy()
 
-    # Fill missing values
+    # Calculate median by type
+    median_by_type = df_filled.groupby("type")["duration_int"].median()
+
+    print("\nMedian by Type:")
+    print(median_by_type)
+
+    # Fill missing values separately by type
     df_filled["duration_int"] = (
-        df_filled["duration_int"].fillna(median_duration)
+        df_filled.groupby("type")["duration_int"]
+        .transform(lambda x: x.fillna(x.median()))
     )
 
-    print("\nAfter Filling:")
-    print("Missing:", df_filled["duration_int"].isnull().sum())
+    print("\nMissing After Filling:")
+    print(df_filled.groupby("type")["duration_int"].apply(
+        lambda x: x.isnull().sum()
+    ))
 
-    print("\nOriginal Data:")
-    print("Missing:", df["duration_int"].isnull().sum())
+    print("\nOriginal Missing:")
+    print(df["duration_int"].isnull().sum())
+
 
 
 

@@ -2,6 +2,7 @@
 import sqlite3
 import pandas as pd
 from pathlib import Path
+import matplotlib.pyplot as plt
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = PROJECT_ROOT / "data" / "processed" / "netflix.db"
@@ -19,32 +20,33 @@ def load_data():
 
     conn.close()
 
-    
-    
-    
         
-    # Create a copy
-    df_filled = df.copy()
+    
 
-    # Calculate median by type
-    median_by_type = df_filled.groupby("type")["duration_int"].median()
-
-    print("\nMedian by Type:")
-    print(median_by_type)
-
-    # Fill missing values separately by type
-    df_filled["duration_int"] = (
-        df_filled.groupby("type")["duration_int"]
-        .transform(lambda x: x.fillna(x.median()))
+    # Group by release year and type
+    yearly_type = (
+        df.groupby(["release_year", "type"])
+        .size()
+        .unstack(fill_value=0)
     )
 
-    print("\nMissing After Filling:")
-    print(df_filled.groupby("type")["duration_int"].apply(
-        lambda x: x.isnull().sum()
-    ))
+    # Plot
+    yearly_type.plot(
+        kind="line",
+        figsize=(12, 6),
+        marker="o"
+    )
 
-    print("\nOriginal Missing:")
-    print(df["duration_int"].isnull().sum())
+    plt.title("Netflix Content by Release Year")
+    plt.xlabel("Release Year")
+    plt.ylabel("Number of Titles")
+    plt.legend(title="Content Type")
+    plt.grid(True)
+    plt.tight_layout()
+
+    plt.savefig(PROJECT_ROOT / "images" / "netflix_yearly_trend.png")
+    plt.show()
+
 
 
 

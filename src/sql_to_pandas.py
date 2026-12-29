@@ -23,29 +23,40 @@ def load_data():
         
     
 
-    # Group by release year and type
+    # Filter release years 2015-2021
+    filtered_df = df[
+        df["release_year"].between(2015, 2021)
+    ]
+
+    # Group by year and type
     yearly_type = (
-        df.groupby(["release_year", "type"])
+        filtered_df
+        .groupby(["release_year", "type"])
         .size()
         .unstack(fill_value=0)
     )
 
-    # Plot
+    # Create visualization
     yearly_type.plot(
         kind="line",
         figsize=(12, 6),
         marker="o"
     )
 
-    plt.title("Netflix Content by Release Year")
+    plt.title("Netflix Content by Release Year (2015-2021)")
     plt.xlabel("Release Year")
     plt.ylabel("Number of Titles")
     plt.legend(title="Content Type")
+    plt.xticks(range(2015, 2022))
     plt.grid(True)
     plt.tight_layout()
 
-    plt.savefig(PROJECT_ROOT / "images" / "netflix_yearly_trend.png")
+    plt.savefig(
+        PROJECT_ROOT / "images" / "netflix_yearly_2015_2021.png"
+    )
+
     plt.show()
+
 
 
 

@@ -23,7 +23,8 @@ def load_data():
         
     
 
-    # Filter release years 2015-2021
+    
+    # Filter years
     filtered_df = df[
         df["release_year"].between(2015, 2021)
     ]
@@ -36,26 +37,27 @@ def load_data():
         .unstack(fill_value=0)
     )
 
-    # Create visualization
+    # Create Bar Chart
     yearly_type.plot(
-        kind="line",
+        kind="bar",
         figsize=(12, 6),
-        marker="o"
+        width=0.8
     )
 
-    plt.title("Netflix Content by Release Year (2015-2021)")
+    plt.title("Netflix Movies vs TV Shows (2015-2021)")
     plt.xlabel("Release Year")
     plt.ylabel("Number of Titles")
     plt.legend(title="Content Type")
-    plt.xticks(range(2015, 2022))
-    plt.grid(True)
+    plt.xticks(rotation=0)
+    plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
 
     plt.savefig(
-        PROJECT_ROOT / "images" / "netflix_yearly_2015_2021.png"
+        PROJECT_ROOT / "images" / "netflix_bar_chart.png"
     )
 
     plt.show()
+
 
 
 

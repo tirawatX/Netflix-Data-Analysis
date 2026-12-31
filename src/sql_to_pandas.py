@@ -24,39 +24,34 @@ def load_data():
     
 
     
-    # Filter years
-    filtered_df = df[
-        df["release_year"].between(2015, 2021)
+        
+    # Select Movie only
+    movie_df = df[
+        (df["type"] == "Movie") &
+        (df["duration_unit"] == "min")
     ]
 
-    # Group by year and type
-    yearly_type = (
-        filtered_df
-        .groupby(["release_year", "type"])
-        .size()
-        .unstack(fill_value=0)
+    # Create Histogram
+    plt.figure(figsize=(12, 6))
+
+    plt.hist(
+        movie_df["duration_int"].dropna(),
+        bins=30,
+        edgecolor="black"
     )
 
-    # Create Bar Chart
-    yearly_type.plot(
-        kind="bar",
-        figsize=(12, 6),
-        width=0.8
-    )
-
-    plt.title("Netflix Movies vs TV Shows (2015-2021)")
-    plt.xlabel("Release Year")
-    plt.ylabel("Number of Titles")
-    plt.legend(title="Content Type")
-    plt.xticks(rotation=0)
+    plt.title("Distribution of Netflix Movie Duration")
+    plt.xlabel("Duration (Minutes)")
+    plt.ylabel("Number of Movies")
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
 
     plt.savefig(
-        PROJECT_ROOT / "images" / "netflix_bar_chart.png"
+        PROJECT_ROOT / "images" / "movie_duration_histogram.png"
     )
 
     plt.show()
+
 
 
 

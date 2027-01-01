@@ -25,40 +25,33 @@ def load_data():
 
     
         
+        
     # Select Movie only
     movie_df = df[
         (df["type"] == "Movie") &
         (df["duration_unit"] == "min")
-    ]
+    ].dropna(subset=["release_year", "duration_int"])
 
-    # Create Histogram
+    # Create Scatter Plot
     plt.figure(figsize=(12, 6))
 
-    plt.hist(
-        movie_df["duration_int"].dropna(),
-        bins=30,
-        edgecolor="black"
+    plt.scatter(
+        movie_df["release_year"],
+        movie_df["duration_int"],
+        alpha=0.4
     )
 
-    plt.title("Distribution of Netflix Movie Duration")
-    plt.xlabel("Duration (Minutes)")
-    plt.ylabel("Number of Movies")
-    plt.grid(axis="y", alpha=0.3)
+    plt.title("Movie Duration vs Release Year")
+    plt.xlabel("Release Year")
+    plt.ylabel("Duration (Minutes)")
+    plt.grid(alpha=0.3)
     plt.tight_layout()
 
     plt.savefig(
-        PROJECT_ROOT / "images" / "movie_duration_histogram.png"
+        PROJECT_ROOT / "images" / "movie_scatter_plot.png"
     )
 
     plt.show()
-
-
-
-
-
-
-
-
 
 
 

@@ -22,36 +22,28 @@ def load_data():
 
         
     
-
-    
-        
-        
     # Select Movie only
     movie_df = df[
         (df["type"] == "Movie") &
         (df["duration_unit"] == "min")
     ].dropna(subset=["release_year", "duration_int"])
 
-    # Create Scatter Plot
-    plt.figure(figsize=(12, 6))
+    # Calculate correlation
+    correlation = movie_df[
+        ["release_year", "duration_int"]
+    ].corr()
 
-    plt.scatter(
-        movie_df["release_year"],
-        movie_df["duration_int"],
-        alpha=0.4
+    print("\nCorrelation Matrix:")
+    print(correlation)
+
+    # Get correlation between two columns
+    result = movie_df["release_year"].corr(
+        movie_df["duration_int"]
     )
 
-    plt.title("Movie Duration vs Release Year")
-    plt.xlabel("Release Year")
-    plt.ylabel("Duration (Minutes)")
-    plt.grid(alpha=0.3)
-    plt.tight_layout()
+    print("\nRelease Year vs Duration:")
+    print(result)
 
-    plt.savefig(
-        PROJECT_ROOT / "images" / "movie_scatter_plot.png"
-    )
-
-    plt.show()
 
 
 
